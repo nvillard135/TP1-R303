@@ -1,0 +1,50 @@
+@startuml
+left to right direction
+
+actor Utilisateur
+actor "Panneau d'affichage" as Panneau <<actor>>
+actor "Portes" as Portes <<actor>>
+actor "Moteur ascenseur" as Moteur <<actor>>
+
+rectangle "Système de contrôle d'ascenseur" {
+usecase "Appeler l'ascenseur" as UC1
+usecase "Choisir l'étage" as UC2
+usecase "Éteindre le panneau d'affichage" as UC3
+  
+usecase "Afficher un message" as sub1
+usecase "Ouvrir / Fermer la porte" as sub2
+usecase "Déplacer l'ascenseur" as sub3
+}
+
+Utilisateur -- UC1
+Utilisateur -- UC2
+Utilisateur -- UC3
+
+UC1 ..> sub1 : <<include>>
+UC1 ..> sub2 : <<include>>
+UC1 ..> sub3 : <<include>>
+
+UC2 ..> sub1 : <<include>>
+UC2 ..> sub2 : <<include>>
+UC2 ..> sub3 : <<include>>
+
+sub1 -- Panneau
+sub2 -- Portes
+sub3 -- Moteur
+UC3 -- Panneau
+@enduml
+
+
+2)
+
+Description textuelle du cas choisir l'étage
+
+Acteur principal : Utilisateur (passager)   
+Acteurs secondaires : panneau d'affichage, portes, moteur ascenseur   
+Préconditions : L'utilisateur doit être dans la cabine de l'ascenseur.
+Scénario nominal :L'utilisateur appuie sur le bouton intérieur correspondant à l'étage de destination.   
+Le système affiche un message sur le panneau d'affichage.   
+Le système commande la fermeture de la porte.   
+Le système actionne le déplacement de l'ascenseur jusqu'à l'étage demandé.   
+Arrivé à destination, le système ouvre la porte.   
+Postconditions : L'ascenseur est à l'étage demandé, avec les portes ouvertes.   

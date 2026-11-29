@@ -1,0 +1,48 @@
+@startuml
+left to right direction
+
+actor "Porteur de carte" as Porteur
+actor "Client MaB'Arnaque" as Client
+actor "Opérateur de maintenance" as Tech
+
+actor "Lecteur de carte" as Lecteur <<actor>>
+actor "Distributeur de billets" as Distrib <<actor>>
+actor "SI Banque" as SI <<actor>>
+
+Porteur <|-- Client
+
+rectangle "GAB MaB'Arnaque" {
+  usecase "Retirer de l'argent" as UC1
+  usecase "Consulter le solde du compte" as UC2
+  usecase "Déposer du numéraire" as UC3
+  usecase "Déposer des chèques" as UC4
+  usecase "Recharger le distributeur" as UC5
+  usecase "Sécuriser la transaction" as SEC
+}
+
+Porteur -- UC1
+
+Client -- UC2
+Client -- UC3
+Client -- UC4
+
+Tech -- UC5
+
+UC1 ..> SEC : <<include>>
+UC2 ..> SEC : <<include>>
+UC3 ..> SEC : <<include>>
+UC4 ..> SEC : <<include>>
+
+SEC -- Lecteur
+SEC -- SI
+UC1 -- Distrib
+UC2 -- SI
+UC3 -- SI
+UC4 -- SI
+UC5 -- Distrib
+@enduml
+
+
+1) Acteurs principaux : porteur de carte de crédit non-client, client MaB'Arnaque, technicien et convoyeur de fonds.
+2) Cas d'utilisation : Retirer de l'argent, consulter le solde, déposer de l'argent, déposer des chèques, recharger le distributeur, sécuriser la transaction.
+3) Acteurs secondaires : Lecteur de carte, distributeur de billets, système d'information de la banque  / réseau interbanque.

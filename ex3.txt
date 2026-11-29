@@ -1,0 +1,48 @@
+@startuml
+left to right direction
+
+actor "Client individuel" as Indiv
+actor "Groupe" as Groupe
+actor "Organisme subventionneur" as Subv <<actor>>
+actor "Cuisine industrielle" as Cuisine <<actor>>
+actor "Service de livraison" as Livraison <<actor>>
+
+rectangle "Portail de livraison de repas" {
+  usecase "S'inscrire individuellement" as UC1
+  usecase "S'inscrire en groupe" as UC2
+  usecase "Choisir les menus par internet" as UC3
+  usecase "Choisir les menus par e-mail" as UC4
+  usecase "Vérifier les régimes alimentaires" as UC5
+  usecase "Lancer l'ordre de commande" as UC6
+  usecase "Gérer la livraison" as UC7
+  usecase "Gérer la facturation" as UC8
+}
+
+Indiv -- UC1
+Indiv -- UC3
+
+Groupe -- UC2
+Groupe -- UC3
+Groupe -- UC4
+
+UC1 -- Subv
+UC2 -- Subv
+
+UC3 ..> UC5 : <<include>>
+UC4 ..> UC5 : <<include>>
+
+UC6 -- Cuisine
+UC7 -- Livraison
+UC8 -- Subv
+Indiv -- UC8
+Groupe -- UC8
+@enduml
+
+
+
+
+
+1)
+ Identification des acteurs :
+ Acteurs principaux : Client individuel, Groupe 
+ Acteurs secondaires : Organisme subventionneur 

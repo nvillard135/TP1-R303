@@ -1,0 +1,36 @@
+@startuml
+left to right direction
+
+actor Voyageur
+actor "Machine centrale" as MC <<actor>>
+
+rectangle "Distributeur de billets de train" {
+usecase "Acheter un billet aller simple" as UC1
+usecase "Acheter un abonnement hebdomadaire" as UC2
+usecase "Acheter un abonnement mensuel" as UC3
+usecase "Mettre à jour les tarifs" as UC4
+  
+  
+usecase "Gérer temps dépassé" as e1
+usecase "Annuler la transaction" as e2
+usecase "Signaler manque de papier" as e3
+}
+
+Voyageur -- UC1
+Voyageur -- UC2
+Voyageur -- UC3
+
+MC -- UC4
+
+e1 ..> UC1 : <<extend>>
+e1 ..> UC2 : <<extend>>
+e1 ..> UC3 : <<extend>>
+
+e2 ..> UC1 : <<extend>>
+e2 ..> UC2 : <<extend>>
+e2 ..> UC3 : <<extend>>
+
+e3 ..> UC1 : <<extend>>
+e3 ..> UC2 : <<extend>>
+e3 ..> UC3 : <<extend>>
+@enduml
